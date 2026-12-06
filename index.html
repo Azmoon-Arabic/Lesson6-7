@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>آزمون آنلاین پایه هشتم - درس ۶ و ابتدای درس ۷</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #0ea5e9;
+            --success: #10b981;
+            --glow-green: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #17153b 50%, #2e236c 100%);
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: filter 0.18s ease, opacity 0.18s ease;
+        }
+
+        body.anti-screenshot-active .container {
+            filter: blur(18px);
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .screenshot-shield {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.92);
+            color: #fff;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            gap: 12px;
+        }
+
+        .screenshot-shield.visible {
+            display: flex;
+        }
+
+        .screenshot-shield h2 {
+            font-size: 1.4rem;
+            color: #fca5a5;
+        }
+
+        .screenshot-shield p {
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            max-width: 440px;
+            line-height: 1.7;
+        }
+
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.65);
+            padding: 30px 24px;
+            position: relative;
+            animation: fadeIn 0.4s ease-out;
+            transition: filter 0.18s ease, opacity 0.18s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 20px;
+            line-height: 1.65;
+        }
+
+        .rules-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            font-size: 0.86rem;
+            color: #334155;
+            line-height: 1.75;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+
+        .error-alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.03rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .hidden { display: none !important; }
+
+        .quiz-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .timer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #eef2ff;
+            color: var(--primary);
+            border: 2px solid #c7d2fe;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            direction: ltr;
+            transition: all 0.3s;
+        }
+
+        .timer-badge.warning {
+            background: #fef2f2;
+            color: var(--danger);
+            border-color: #fecaca;
+            animation: pulse 0.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-wrapper {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 5%;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .badges-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .lesson-tag {
+            font-size: 0.78rem;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .type-tag {
+            font-size: 0.76rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.75;
+            color: #0f172a;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+        }
+
+        .option-item {
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            background: #fff;
+            line-height: 1.55;
+        }
+
+        .option-item:hover {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .option-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-circle {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .tf-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .tf-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 22px 16px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.08);
+        }
+
+        .tf-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .tf-card.true-card:hover,
+        .tf-card.true-card.selected {
+            border-color: #16a34a;
+            background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+            box-shadow: 0 0 22px rgba(34, 197, 94, 0.35);
+        }
+
+        .tf-card.false-card:hover,
+        .tf-card.false-card.selected {
+            border-color: #dc2626;
+            background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+            box-shadow: 0 0 22px rgba(239, 68, 68, 0.3);
+        }
+
+        .tf-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 900;
+            transition: transform 0.25s ease;
+        }
+
+        .true-card .tf-icon {
+            background: #dcfce7;
+            color: #15803d;
+            border: 2px solid #86efac;
+        }
+
+        .false-card .tf-icon {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 2px solid #fca5a5;
+        }
+
+        .tf-card.selected .tf-icon {
+            transform: scale(1.1);
+        }
+
+        .true-card.selected .tf-icon {
+            background: #16a34a;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.65);
+        }
+
+        .false-card.selected .tf-icon {
+            background: #dc2626;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
+        }
+
+        .tf-label {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .match-stage {
+            position: relative;
+            background: linear-gradient(135deg, #0b1120 0%, #131c31 100%);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 18px 14px;
+            margin-bottom: 22px;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(16, 185, 129, 0.06);
+        }
+
+        .match-hint {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #a7f3d0;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .match-board {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 76px 1fr;
+            align-items: stretch;
+            gap: 0;
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 2;
+        }
+
+        .match-col-header {
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #6ee7b7;
+            margin-bottom: 4px;
+        }
+
+        .match-svg-layer {
+            position: relative;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .match-svg-layer svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .glow-line {
+            stroke: #22c55e;
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            fill: none;
+            filter: drop-shadow(0 0 6px #22c55e) drop-shadow(0 0 12px rgba(34, 197, 94, 0.8));
+            animation: dashFlow 1.6s linear infinite;
+            stroke-dasharray: 9 5;
+        }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -28; }
+        }
+
+        .match-node {
+            position: relative;
+            background: rgba(30, 41, 59, 0.92);
+            color: #f1f5f9;
+            border: 1.5px solid #334155;
+            border-radius: 13px;
+            padding: 11px 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            line-height: 1.5;
+            cursor: grab;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .match-node:active {
+            cursor: grabbing;
+        }
+
+        .match-node.left-node:hover {
+            border-color: #4ade80;
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
+        }
+
+        .match-node.right-node {
+            cursor: pointer;
+        }
+
+        .match-node.right-node.drag-over {
+            border-color: #22c55e;
+            background: rgba(20, 83, 45, 0.65);
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+            transform: scale(1.02);
+        }
+
+        .match-node.picked {
+            border-color: #38bdf8;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+            background: rgba(14, 116, 144, 0.35);
+        }
+
+        .match-node.connected {
+            border-color: #22c55e;
+            background: rgba(20, 83, 45, 0.42);
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.32);
+        }
+
+        .port-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #64748b;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .match-node.connected .port-dot {
+            background: #4ade80;
+            box-shadow: 0 0 8px #22c55e, 0 0 14px #22c55e;
+        }
+
+        .match-status-bar {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        .clear-link-btn {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .clear-link-btn:hover {
+            background: rgba(239, 68, 68, 0.28);
+        }
+
+        .student-profile-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: right;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .profile-item strong {
+            color: #0f172a;
+        }
+
+        .score-circle {
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.3);
+        }
+
+        .score-number {
+            font-size: 2.4rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 0.88rem;
+            opacity: 0.92;
+            margin-top: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 13px 8px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-val {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .sync-status {
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            text-align: center;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .sync-loading { background: #fef3c7; color: #92400e; }
+        .sync-success { background: #d1fae5; color: #065f46; }
+        .sync-error { background: #fee2e2; color: #991b1b; }
+
+        .summary-title {
+            text-align: right;
+            font-weight: 800;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .review-section {
+            max-height: 320px;
+            overflow-y: auto;
+            border-top: 2px solid #f1f5f9;
+            padding-top: 14px;
+            text-align: right;
+        }
+
+        .review-item {
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            border-right: 4px solid #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .review-item.correct { border-right-color: var(--success); background: #f0fdf4; }
+        .review-item.wrong { border-right-color: var(--danger); background: #fef2f2; }
+
+        .credit-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .student-profile-card,
+            .tf-grid {
+                grid-template-columns: 1fr;
+            }
+            .match-board {
+                grid-template-columns: 1fr 48px 1fr;
+            }
+            .match-node {
+                font-size: 0.78rem;
+                padding: 9px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="screenshot-shield" id="screenshot-shield">
+    <h2>محافظت از محتوای آزمون فعال است</h2>
+    <p>گرفتن اسکرین‌شات یا خروج از صفحه در حین آزمون مجاز نیست. برای ادامه آزمون، روی دکمه زیر بزنید.</p>
+    <button type="button" class="btn btn-primary" style="max-width: 240px;" id="resume-after-shield-btn">بازگشت به آزمون</button>
+</div>
+
+<div class="container">
+    <!-- بخش ۱: فرم ورود اختصاصی با کد دانش‌آموزی -->
+    <div id="login-screen">
+        <span class="header-badge">پایه هشتم • مدرسه شهید چمران بوکان</span>
+        <h1>آزمون آنلاین درس ۶ و ابتدای درس ۷</h1>
+        <p class="subtitle">
+            شرایط نماز صحیح و تعریف روزه • ورود تنها با <strong>کد دانش‌آموزی</strong> مجاز است.
+        </p>
+
+        <div class="rules-box">
+            <strong>قوانین و ساختار آزمون:</strong><br>
+            • انتخاب <strong>۲۰ سوال تصادفی</strong> برای هر دانش‌آموز از مخزن <strong>۶۰ سوال</strong> (چهارگزینه‌ای، وصل کردنی با درگ و دراپ و خط نورانی سبز، و صحیح/غلط).<br>
+            • هر دانش‌آموز حداکثر <strong>۲ بار</strong> فرصت شرکت در آزمون را دارد.<br>
+            • زمان هر سوال: دقیقاً <strong>۱ دقیقه (۶۰ ثانیه)</strong> است؛ در صورت اتمام زمان بدون پاسخ، نمره آن سوال صفر شده و سوال بعدی نمایش داده می‌شود.
+        </div>
+
+        <div id="login-error" class="error-alert"></div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="studentCode">کد دانش‌آموزی اختصاصی:</label>
+                <input type="text" id="studentCode" class="form-control" placeholder="کد دانش‌آموزی خود را وارد کنید" inputmode="numeric" required autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <span>تایید کد و شروع / ادامه آزمون</span>
+                <span>⬅</span>
+            </button>
+        </form>
+        <div class="credit-footer">دبیر: اسماعیل قاضی نیا</div>
+    </div>
+
+    <!-- بخش ۲: صفحه نمایش سوالات -->
+    <div id="quiz-screen" class="hidden">
+        <div class="quiz-top-bar">
+            <span id="student-badge">دانش‌آموز: ---</span>
+            <span id="question-counter">سوال ۱ از ۲۰</span>
+            <div class="timer-badge" id="timer-badge">
+                <span>⏱</span>
+                <span id="timer-display">01:00</span>
+            </div>
+        </div>
+
+        <div class="progress-wrapper">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="question-box">
+            <div class="badges-row">
+                <span class="lesson-tag" id="lesson-tag">درس ۶</span>
+                <span class="type-tag" id="type-tag">چهارگزینه‌ای</span>
+            </div>
+            <div class="question-text" id="question-text">متن سوال...</div>
+        </div>
+
+        <!-- بوم وصل کردنی با درگ و دراپ و خط نورانی سبز -->
+        <div id="match-stage" class="match-stage hidden">
+            <div class="match-hint">
+                موارد ستون اول را بکشید و روی ستون دوم رها کنید (یا روی دو مورد کلیک/لمس کنید) تا با خط نورانی سبز وصل شوند.
+            </div>
+            <div class="match-board" id="match-board">
+                <div class="match-col" id="match-left-col"></div>
+                <div class="match-svg-layer" id="match-svg-layer">
+                    <svg id="match-svg"></svg>
+                </div>
+                <div class="match-col" id="match-right-col"></div>
+            </div>
+            <div class="match-status-bar">
+                <span id="match-counter">اتصال‌ها: ۰ از ۴</span>
+                <button type="button" class="clear-link-btn" id="clear-match-btn">پاک کردن اتصال‌ها</button>
+            </div>
+        </div>
+
+        <!-- کارت‌های گرافیکی صحیح / غلط -->
+        <div id="tf-container" class="tf-grid hidden"></div>
+
+        <!-- گزینه‌های چهارگزینه‌ای -->
+        <div class="options-list" id="options-container"></div>
+
+        <button type="button" id="next-btn" class="btn btn-primary">ثبت پاسخ و سوال بعدی ⬅</button>
+    </div>
+
+    <!-- بخش ۳: کارنامه، مشخصات، خلاصه سوالات و ثبت نهایی -->
+    <div id="result-screen" class="hidden" style="text-align: center;">
+        <span class="header-badge">کارنامه و خلاصه آزمون</span>
+        <h1>نتایج آزمون ثبت شد</h1>
+        <p class="subtitle">مشخصات شما، نمره نهایی و خلاصه وضعیت سوالات در ادامه قابل مشاهده است.</p>
+
+        <div class="student-profile-card">
+            <div class="profile-item">نام و نام خانوادگی: <strong id="res-name">---</strong></div>
+            <div class="profile-item">کد دانش‌آموزی: <strong id="res-code">---</strong></div>
+            <div class="profile-item">نام پدر: <strong id="res-father">---</strong></div>
+            <div class="profile-item">نوبت شرکت در آزمون: <strong id="res-attempt">---</strong></div>
+        </div>
+
+        <div class="score-circle">
+            <span class="score-number" id="final-score">0</span>
+            <span class="score-total">از ۲۰ نمره</span>
+        </div>
+
+        <div id="sync-status" class="sync-status sync-loading">
+            ⏳ در حال ارسال نتایج به گوگل شیت...
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--success);" id="stat-correct">0</div>
+                <div class="stat-label">پاسخ صحیح</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--danger);" id="stat-wrong">0</div>
+                <div class="stat-label">پاسخ غلط</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--warning);" id="stat-unanswered">0</div>
+                <div class="stat-label">صفر / بی‌پاسخ</div>
+            </div>
+        </div>
+
+        <div class="summary-title">خلاصه ۲۰ سوال آزمون:</div>
+        <div class="review-section" id="review-container"></div>
+    </div>
+</div>
+
+<script>
+    const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const EXAM_SESSION_KEY = "active_exam_session_8th_d67_v1";
+    const MAX_ATTEMPTS = 2;
+
+const authorizedStudents = {
+        "2920875981": { name: "احمدزاده مهیار", father: "محمد" },
+        "2920878808": { name: "احمدزاده کلتپه قرمیش محمد", father: "سعدون" },
+        "2920881272": { name: "بهرامی سارو", father: "حسین" },
+        "6390133065": { name: "پوراحمدی مازیار", father: "ناصر" },
+        "2920892703": { name: "جمال زاده پژمان", father: "اسماعیل" },
+        "2920884867": { name: "جهانی کاویان", father: "جمال" },
+        "2920893173": { name: "حسن زاده متین", father: "احمد" },
+        "2920895613": { name: "خضریان ماردین", father: "حسن" },
+        "2920872958": { name: "دامیار امید", father: "محمد" },
+        "2920898442": { name: "رحیمی آریا", father: "مصطفی" },
+        "2920882376": { name: "رحیمی محمد", father: "حسن" },
+        "2920891499": { name: "رستم زاده علی", father: "منصور" },
+        "2920897802": { name: "رسولی تازه قلعه فرزاد", father: "بهزاد" },
+        "6390133081": { name: "سلطانی کل تپه قرمیش محمد", father: "جلال الدین" },
+        "2920905279": { name: "شاه کرمی سیدمحمد", father: "سیداسعد" },
+        "2920872346": { name: "شاه محمدی بنیامین", father: "سامان" },
+        "2920895842": { name: "شکری امین", father: "اسداله" },
+        "2920870742": { name: "صوفیانی قازانلو دیار", father: "صدیق" },
+        "2920879936": { name: "عبداله پور کارزان", father: "حسن" },
+        "2920884271": { name: "عبدیان مهیار", father: "محمد" },
+        "2920885014": { name: "عزیزی آلان", father: "ناصر" },
+        "2920903871": { name: "فتاحی قباغکندی شارو", father: "کیوان" },
+        "2920872761": { name: "فیضی آرتین", father: "اسعد" },
+        "2920877305": { name: "قادری وریا", father: "محمدصدیق" },
+        "2930434015": { name: "کرمی خواجلو پدرام", father: "عبداله" },
+        "2920900242": { name: "کریم زاده ماهان", father: "حبیب" },
+        "3850462293": { name: "مرادی محمد", father: "عبدالواحد" },
+        "2920888463": { name: "مقدم مبین", father: "احمد" },
+        "2920885774": { name: "نادری هورام", father: "لطیف" },
+              "253": { name: "سمکو", father: "لطیف" },
+              "252": { name: "اسماعیل", father: "لطیف" },
+               "251": { name: "اسماعیل", father: "لطیف" },
+        "2920886691": { name: "نوری زاد محمد", father: "کریم" }
+    };
+
+    function normalizeDigits(str) {
+        const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+        const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+        return str.trim()
+            .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
+            .replace(/[٠-٩]/g, d => arabicDigits.indexOf(d));
+    }
+
+    function getAttemptsKey(code) {
+        return "exam_attempts_8th_d67_" + code;
+    }
+
+    function getStudentAttempts(code) {
+        return Number(localStorage.getItem(getAttemptsKey(code)) || "0");
+    }
+
+    // مخزن ۶۰ سوال استاندارد از درس ۶ و صفحه اول درس ۷ فایل پیوست
+    const questionBank = [
+        // --- ۳۲ سوال چهارگزینه‌ای ---
+        { id: 1, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "در داستان درس ششم، نادر پس از نماز جماعت متوجه شد پشت آستین پیراهنش یک قطره خون است؛ در فقه شافعی اگر این خون از خون خود انسان و به اندازه یک سکه باشد حکم نماز چیست؟", options: ["باطل است و باید اعاده شود", "صحیح است", "فقط در نماز جماعت صحیح است", "باید حتماً لباس را عوض کند"], answer: 1 },
+        { id: 2, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "مطابق فقه شافعی، اگر بر بدن یا لباس نمازگزار خون فرد دیگری یا خون حیوانات باشد، حکم آن چیست؟", options: ["تا کمتر از یک درهم باشد صحیح است", "باید حتماً شسته شود تا بوی خون نرسد (و اثر رنگ ضعیف اشکالی ندارد)", "بدون شستن هم نماز صحیح است", "فقط با تیمم نماز خوانده می‌شود"], answer: 1 },
+        { id: 3, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "در فقه حنفی، حکم خون کمتر از یک درهم (سکه) بر بدن یا لباس نمازگزار چگونه است؟", options: ["باطل‌کننده نماز است", "چه مال خود فرد باشد و چه دیگری، باطل‌کننده نیست", "تنها اگر خون حیوان باشد باطل است", "تنها در نمازهای مستحبی صحیح است"], answer: 1 },
+        { id: 4, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "اگر نمازگزار در «حین نماز» متوجه وجود نجاستی بر بدن یا لباس خود شود، چه وظیفه‌ای دارد؟", options: ["نماز را ادامه دهد و بعداً بشوید", "نماز را قطع کند، نجاست را پاک نماید و دوباره نماز بخواند", "تنها ذکر بگوید و ادامه دهد", "فقط لباس را در پایان نماز بشوید"], answer: 1 },
+        { id: 5, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "اگر نمازگزار «پس از پایان نماز» متوجه شود بر بدن یا لباسش نجاستی بوده، حکم چیست؟", options: ["نیازی به کاری نیست چون نماز تمام شده است", "باید نجاست را پاک کرده و نمازش را دوباره بخواند", "فقط سجده سهو به جا آورد", "تنها در نماز صبح باید دوباره بخواند"], answer: 1 },
+        { id: 6, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "کدام‌یک از موارد زیر در متن درس ششم جزو نجاست‌های بخشیده‌شده یا پاک حساب‌شده در شرایط ذکرشده آمده است؟", options: ["خون جاری حیوانات بزرگ", "نجاست اندکی که با چشم دیده نشود و خون حشراتی که خون جاری ندارند مانند پشه", "ادرار کودک در لباس", "نجاست آشکار روی سجاده"], answer: 1 },
+        { id: 7, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "گل و لای کوچه و بازار در روزهای بارانی یا هنگام راه رفتن در معابر، در چه صورتی در حکم پاک حساب می‌شود؟", options: ["در هر حالتی نجس است", "در صورتی که یقین به نجس بودن نباشد (و حتی گل و لای نجسِ کم و ناچیز نیز نماز را باطل نمی‌کند)", "تنها اگر خشک شده باشد", "فقط در مسجد پاک است"], answer: 1 },
+        { id: 8, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "مقدمه‌ای که پیش از نیت (ابتدای نماز) انجام می‌گیرد چه نام دارد؟", options: ["رکن نماز", "شرط نماز", "مستحب نماز", "واجب فائت"], answer: 1 },
+        { id: 9, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "عورت مردان در نماز کدام محدوده است؟", options: ["از سر تا زانو", "مابین زانو تا ناف", "تمام بدن به جز صورت و دست‌ها", "تنها شرمگاه"], answer: 1 },
+        { id: 10, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "عورت زنان در نماز کدام بخش از بدن است؟", options: ["تمام بدن به جز صورت و دستان تا مچ", "تمام بدن به جز صورت، دستان و پاها تا مچ", "مابین ناف تا زانو", "فقط مو و گردن"], answer: 0 },
+        { id: 11, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "حکم «نیت کردن» در فقه حنفی و فقه شافعی به ترتیب چیست؟", options: ["در هر دو جزء شرایط است", "در فقه حنفی جزء شرایط و در فقه شافعی جزء ارکان نماز است", "در فقه حنفی جزء ارکان و در فقه شافعی مستحب است", "در هر دو جزء مستحبات است"], answer: 1 },
+        { id: 12, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "نماز خواندن «پنج دقیقه قبل از وارد شدن وقت نماز» چه حکمی دارد؟", options: ["صحیح است", "باطل است", "مکروه است", "تنها با اجازه امام جماعت صحیح است"], answer: 1 },
+        { id: 13, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "نماز خواندن روی «سجاده نجس» چه حکمی دارد؟", options: ["صحیح است", "باطل است", "مستحب است", "فقط در خانه باطل است"], answer: 1 },
+        { id: 14, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "اگر فردی بر روی تختی نماز بخواند که بر محل نجسی گذاشته شده اما خود تخت پاک باشد، نمازش چه حکمی دارد؟", options: ["باطل است چون زیر تخت نجس است", "صحیح است", "باید تخت را زیر و رو کند", "فقط در روز صحیح است"], answer: 1 },
+        { id: 15, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "نماز خواندن با لباس نازکی که بدن‌نماست و پوست بدن در زیر آن دیده می‌شود چه حکمی دارد؟", options: ["اگر عورت دیده شود مبطل نماز است", "در هر صورت صحیح است", "فقط اگر به رنگ تیره باشد صحیح است", "تنها در نماز مغرب باطل است"], answer: 0 },
+        { id: 16, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "اگر نمازگزار جهت قبله را بداند ولی زاویه دیگری را برای نماز انتخاب کند، نمازش چه حکمی دارد؟", options: ["باطل است", "صحیح است", "واجب کفایی است", "تنها در سفر صحیح است"], answer: 0 },
+        { id: 17, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "اگر هنگام رکوع و سجود کردن پیراهن فرد بالا برود و پشتش آشکار گردد (و جزو عورت باشد)، حکم چیست؟", options: ["به شرط پوشش عورت در نماز اشکالی ندارد و اگر از ناحیه عورت باشد مبطل است", "در هر صورت صحیح است", "باید نماز را نشسته بخواند", "نیازی به توجه نیست"], answer: 0 },
+        { id: 18, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "کدام‌یک از موارد زیر از شروط نماز است که در درس ششم به آن اشاره شده است؟", options: ["پاکی بدن، لباس و مکان، طهارت (وضو/غسل)، آگاهی از وقت، ستر عورت و رو به قبله بودن", "روزه بودن پیش از نماز", "خواندن نماز با صدای بلند", "حضور در مسجد در همه اوقات"], answer: 0 },
+        { id: 19, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "اگر کسی یک ساعت پیش وضو داشته و وضویش باطل نشده باشد و دوباره وضو بگیرد، نمازش چه حکمی دارد؟", options: ["صحیح است", "باطل است", "باید غسل کند", "نیازمند تیمم است"], answer: 0 },
+        { id: 20, type: "mcq", lesson: "درس ۶: شرایط نماز صحیح", q: "نماز خواندن با «جوراب نجس» چه حکمی دارد؟", options: ["باطل است", "صحیح است", "تنها در زمستان صحیح است", "تنها در نماز جمعه باطل است"], answer: 0 },
+        { id: 21, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "روزه در این درس به چه معنا تعریف شده است؟", options: ["خودداری از مفطرات از طلوع فجر تا غروب خورشید به نیت تقرب به خدا و اطاعت امر او", "نخوردن غذا در طول شبانه‌روز", "خودداری از آب فقط از ظهر تا مغرب", "ذکر گفتن در طول روز بدون نیت"], answer: 0 },
+        { id: 22, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "زمان نیت روزه ماه رمضان در مذهب شافعی چه زمانی است؟", options: ["قبل از وقت اذان شرعی صبح (قبل از فجر)", "تا نصف روز شرعی پس از طلوع خورشید", "پس از نماز ظهر", "هر زمان از روز که به یاد آورد"], answer: 0 },
+        { id: 23, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "در مذهب حنفی، برای روزه ماه رمضان نیت کردن بعد از طلوع فجر تا چه زمانی صحیح است؟", options: ["تا نصف روز شرعی", "تا غروب خورشید", "تا اذان ظهر به وقت محلی فقط", "اصلاً صحیح نیست"], answer: 0 },
+        { id: 24, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "در «روزه سنت»، در صورت انجام نشدن هیچ‌کدام از مفطرات روزه، چه زمانی می‌توان نیت کرد؟", options: ["بعد از طلوع خورشید نیز می‌توان نیت کرد", "فقط پیش از نیمه‌شب", "فقط در شب قدر", "نیت در روزه سنت لازم نیست"], answer: 0 },
+        { id: 25, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "در ماه رمضان، نیت روزه نسبت به روزهای ماه چگونه باید باشد؟", options: ["برای هر روز از روزهای رمضان باید تکرار شود", "فقط در شب اول ماه رمضان کافی است", "هر ده روز یک‌بار تکرار شود", "تنها در روز عید فطر لازم است"], answer: 0 },
+        { id: 26, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "اگر شخص روزه‌دار آب، غذا یا دارو بخورد، حتی اگر مقدار آن خیلی کم باشد، حکم روزه‌اش چیست؟", options: ["روزه‌اش باطل می‌شود", "اگر کم باشد باطل نمی‌شود", "فقط دارو روزه را باطل می‌کند", "تنها در روزهای گرم باطل است"], answer: 0 },
+        { id: 27, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "فرو بردن عمدی غذایی که در میان دندان‌ها باقی مانده است چه حکمی دارد؟", options: ["باعث باطل شدن روزه می‌شود", "اشکالی ندارد و روزه صحیح است", "فقط مکروه است", "تنها در سحر باطل می‌کند"], answer: 0 },
+        { id: 28, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "چرا در ماه رمضان سفارش شده است پس از خوردن سحری مسواک بزنیم؟", options: ["تا چیزی از غذا در دهان باقی نماند و عمداً یا سهواً فرو برده نشود", "برای جلوگیری از تشنگی در طول روز", "زیرا مسواک زدن در روز باطل است", "برای طولانی‌تر شدن وقت سحر"], answer: 0 },
+        { id: 29, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "فرو بردن «آب دهان» برای روزه‌دار چه حکمی دارد؟", options: ["اشکالی ندارد", "روزه را باطل می‌کند", "نیاز به کفاره دارد", "تنها در ظهر اشکال دارد"], answer: 0 },
+        { id: 30, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "اگر روزه‌دار «از روی فراموشی» چیزی بخورد یا بیاشامد، حکم روزه‌اش چیست و چه کاری باید بکند؟", options: ["روزه‌اش باطل نمی‌شود و به محض یادآوری آنچه در دهان دارد بیرون ریخته و دهان را آب بکشد", "روزه‌اش باطل می‌شود و باید قضا بگیرد", "باید روزه را ادامه دهد و نیازی به آب کشیدن نیست", "روزه‌اش باطل و کفاره واجب می‌شود"], answer: 0 },
+        { id: 31, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "استفراغ کردنِ «بدون اختیار» برای روزه‌دار چه حکمی دارد؟", options: ["روزه‌اش صحیح است", "روزه‌اش باطل می‌شود", "باید یک روز قضا بگیرد", "باید کفاره بدهد"], answer: 0 },
+        { id: 32, type: "mcq", lesson: "درس ۷: تعریف روزه", q: "در تعالیم اسلام، حکم فرد «دیوانه» نسبت به انجام احکام و دستورات شرعی (مانند روزه) چیست؟", options: ["موظف نیست احکام و دستورات شرعی را انجام دهد", "باید به جای او روزه بگیرند", "باید کفاره بدهد", "فقط در ماه رمضان موظف است"], answer: 0 },
+
+        // --- ۸ سوال وصل کردنی با قابلیت درگ و دراپ و خط نورانی سبز ---
+        {
+            id: 33,
+            type: "match",
+            lesson: "درس ۶ و ۷",
+            q: "مورد در ستون اول را به حکم یا توضیح مربوط در ستون دوم وصل کنید:",
+            leftTitle: "مورد درسی",
+            rightTitle: "حکم / توضیح",
+            leftItems: ["خون خود انسان به اندازه یک سکه (شافعی)", "خون کمتر از یک درهم (حنفی)", "خون دیگران یا حیوانات (شافعی)", "نجاست اندکی که با چشم دیده نشود"],
+            rightItems: ["باید حتماً شسته شود تا بوی آن نرسد", "چه مال خود فرد باشد و چه دیگری باطل‌کننده نیست", "در موارد ذکرشده پاک حساب می‌شود و نماز صحیح است", "در فقه شافعی نماز با آن صحیح است"],
+            correctMap: { 0: 3, 1: 1, 2: 0, 3: 2 },
+            answerSummary: "خون خود تا یک سکه←صحیح (شافعی) | خون کمتر از یک درهم←باطل‌کننده نیست (حنفی) | خون دیگران/حیوانات←شستن تا رفع بو | نجاست نادیدنی←پاک در موارد ذکرشده"
+        },
+        {
+            id: 34,
+            type: "match",
+            lesson: "درس ۶: شرایط نماز صحیح",
+            q: "شرط یا حکم نماز در ستون اول را به توضیح مربوط در ستون دوم وصل کنید:",
+            leftTitle: "عنوان نماز",
+            rightTitle: "توضیح / حکم",
+            leftItems: ["ستر عورت مردان در نماز", "ستر عورت زنان در نماز", "نیت در فقه حنفی", "نیت در فقه شافعی"],
+            rightItems: ["جزء شرایط نماز است", "مابین زانو تا ناف", "جزء ارکان نماز است", "تمام بدن به جز صورت و دستان تا مچ"],
+            correctMap: { 0: 1, 1: 3, 2: 0, 3: 2 },
+            answerSummary: "عورت مرد←بین زانو و ناف | عورت زن←تمام بدن جز صورت و دست تا مچ | نیت حنفی←شرایط | نیت شافعی←ارکان"
+        },
+        {
+            id: 35,
+            type: "match",
+            lesson: "درس ۶: شرایط نماز صحیح",
+            q: "وضعیت نمازگزار در ستون اول را به حکم نماز او در ستون دوم وصل کنید:",
+            leftTitle: "وضعیت نمازگزار",
+            rightTitle: "حکم نماز",
+            leftItems: ["شروع نماز ۵ دقیقه پیش از وقت", "نماز خواندن روی سجاده نجس", "نماز خواندن بر تخت پاک روی محل نجس", "انتخاب زاویه دیگر با وجود دانستن قبله"],
+            rightItems: ["نماز صحیح است", "نماز باطل است (عدم مراعات قبله)", "نماز باطل است (پیش از وقت)", "نماز باطل است (مکان نجس)"],
+            correctMap: { 0: 2, 1: 3, 2: 0, 3: 1 },
+            answerSummary: "پیش از وقت←باطل | سجاده نجس←باطل | تخت پاک روی محل نجس←صحیح | زاویه غیرقبله عمدی←باطل"
+        },
+        {
+            id: 36,
+            type: "match",
+            lesson: "درس ۶: شرایط نماز صحیح",
+            q: "زمان کشف نجاست در ستون اول را به وظیفه نمازگزار در ستون دوم وصل کنید:",
+            leftTitle: "زمان کشف نجاست",
+            rightTitle: "وظیفه نمازگزار",
+            leftItems: ["در هنگام نماز", "پس از پایان نماز", "گل و لای بارانی بدون یقین به نجاست"],
+            rightItems: ["پاک به حساب می‌آید و نماز صحیح است", "قطع نماز، پاک کردن نجاست و خواندن دوباره نماز", "پاک کردن نجاست و خواندن دوباره نماز"],
+            correctMap: { 0: 1, 1: 2, 2: 0 },
+            answerSummary: "حین نماز←قطع و پاک کردن و اعاده | پس از نماز←پاک کردن و اعاده | گل و لای بدون یقین←پاک و صحیح"
+        },
+        {
+            id: 37,
+            type: "match",
+            lesson: "درس ۷: تعریف روزه",
+            q: "حالت روزه‌دار در ستون اول را به حکم روزه او در ستون دوم وصل کنید:",
+            leftTitle: "حالت روزه‌دار",
+            rightTitle: "حکم روزه",
+            leftItems: ["خوردن یا آشامیدن از روی فراموشی", "خوردن آب یا غذا ولو به مقدار کم عمداً", "استفراغ بدون اختیار", "فرو بردن آب دهان"],
+            rightItems: ["روزه باطل می‌شود", "اشکالی ندارد", "روزه باطل نمی‌شود و باید دهان را آب بکشد", "روزه صحیح است"],
+            correctMap: { 0: 2, 1: 0, 2: 3, 3: 1 },
+            answerSummary: "فراموشی←باطل نمی‌شود و آب کشیدن | خوردن کم عمدی←باطل | استفراغ بی‌اختیار←صحیح | آب دهان←اشکالی ندارد"
+        },
+        {
+            id: 38,
+            type: "match",
+            lesson: "درس ۷: تعریف روزه",
+            q: "نوع روزه یا مذهب در ستون اول را به حکم نیت آن در ستون دوم وصل کنید:",
+            leftTitle: "نوع روزه / مذهب",
+            rightTitle: "حکم نیت",
+            leftItems: ["روزه ماه رمضان (شافعی)", "روزه ماه رمضان (حنفی)", "روزه سنت"],
+            rightItems: ["امکان نیت بعد از طلوع خورشید در صورت عدم انجام مفطرات", "نیت باید قبل از وقت اذان شرعی صبح باشد", "امکان نیت بعد از طلوع فجر تا نصف روز شرعی"],
+            correctMap: { 0: 1, 1: 2, 2: 0 },
+            answerSummary: "رمضان شافعی←قبل از اذان صبح | رمضان حنفی←تا نصف روز شرعی | روزه سنت←بعد از طلوع خورشید هم ممکن است"
+        },
+        {
+            id: 39,
+            type: "match",
+            lesson: "درس ۷: تعریف روزه",
+            q: "مورد مربوط به روزه در ستون اول را به توضیح درست آن در ستون دوم وصل کنید:",
+            leftTitle: "مورد",
+            rightTitle: "توضیح درست",
+            leftItems: ["روز شرعی", "فرو بردن عمدی غذای مانده بین دندان‌ها", "فرد دیوانه"],
+            rightItems: ["باعث باطل شدن روزه می‌شود", "موظف به انجام احکام شرعی نیست", "از ابتدای برآمدن خورشید تا ابتدای غروب آن"],
+            correctMap: { 0: 2, 1: 0, 2: 1 },
+            answerSummary: "روز شرعی←از برآمدن تا غروب خورشید | غذای مانده بین دندان عمداً←باطل‌کننده | دیوانه←غیرمکلف"
+        },
+        {
+            id: 40,
+            type: "match",
+            lesson: "درس ۶ و ۷",
+            q: "مفهوم یا اصطلاح درسی را به ویژگی آن وصل کنید:",
+            leftTitle: "اصطلاح",
+            rightTitle: "ویژگی",
+            leftItems: ["شرط نماز", "روزه", "سفارش پس از سحری"],
+            rightItems: ["خودداری از مفطرات از طلوع فجر تا غروب خورشید", "مسواک زدن تا چیزی از غذا در دهان باقی نماند", "مقدمه‌ای که پیش از نیت نماز انجام می‌شود"],
+            correctMap: { 0: 2, 1: 0, 2: 1 },
+            answerSummary: "شرط نماز←مقدمه پیش از نیت | روزه←خودداری از مفطرات از فجر تا غروب | پس از سحری←مسواک زدن"
+        },
+
+        // --- ۲۰ سوال صحیح / غلط ---
+        { id: 41, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "در فقه شافعی اگر به اندازه یک سکه از خون خود انسان بر لباس نمازگزار باشد، نماز با آن صحیح است.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 42, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "در فقه شافعی اگر خون حیوانات بر لباس باشد، نیازی به شستن آن نیست و نماز صحیح است.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 43, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "در فقه حنفی خون کمتر از یک درهم، چه خون خود فرد باشد و چه دیگری، باطل‌کننده نماز نیست.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 44, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "اگر نمازگزار در حین نماز متوجه نجاستی بر لباس خود شود، باید نماز را قطع کند، نجاست را پاک کند و دوباره بخواند.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 45, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "اگر پس از پایان نماز متوجه نجاست بر لباس شویم، دیگر نیازی به شستن و خواندن دوباره نماز نیست.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 46, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "خون حشراتی که خون جاری شونده ندارند مانند پشه، در موارد ذکرشده پاک حساب می‌شود.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 47, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "گل و لای کوچه و بازار در صورتی که یقین به نجس بودن نباشد، پاک به حساب می‌آید.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 48, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "عورت مردان در نماز مابین زانو تا ناف است.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 49, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "عورت زنان در نماز تمام بدن به جز صورت و دستان تا مچ است.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 50, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "نیت کردن در فقه شافعی جزء شرایط است و در فقه حنفی جزء ارکان است.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 51, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "شروع نماز پنج دقیقه پیش از وارد شدن وقت نماز، نماز را باطل می‌کند.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 52, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "نماز خواندن روی سجاده نجس صحیح است.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 53, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "نماز خواندن بر روی تخت پاک که بر محل نجسی گذاشته شده صحیح است.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 54, type: "tf", lesson: "درس ۶: شرایط نماز صحیح", q: "با وجود دانستن جهت قبله، انتخاب زاویه دیگری برای نماز در صورت عمد، نماز را باطل می‌کند.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 55, type: "tf", lesson: "درس ۷: تعریف روزه", q: "در مذهب شافعی، نیت روزه ماه رمضان باید قبل از وقت اذان شرعی صبح صورت گیرد.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 56, type: "tf", lesson: "درس ۷: تعریف روزه", q: "در مذهب حنفی می‌توان برای روزه ماه رمضان بعد از طلوع فجر تا نصف روز شرعی نیز نیت کرد.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 57, type: "tf", lesson: "درس ۷: تعریف روزه", q: "در ماه رمضان، یک نیت در شب اول برای کل ماه کافی است و نیازی به تکرار روزانه نیست.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 58, type: "tf", lesson: "درس ۷: تعریف روزه", q: "اگر روزه‌دار از روی فراموشی چیزی بخورد و به یاد آورد که روزه است، باید آنچه در دهان دارد بیرون ریخته و دهانش را آب بکشد.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 59, type: "tf", lesson: "درس ۷: تعریف روزه", q: "اگر روزه‌دار بدون اختیار استفراغ کند، روزه‌اش باطل می‌شود.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 60, type: "tf", lesson: "درس ۷: تعریف روزه", q: "در تعالیم اسلام، فرد دیوانه موظف به انجام احکام و دستورات شرعی نیست.", options: ["صحیح است", "غلط است"], answer: 0 }
+    ];
+
+    let currentStudent = null;
+    let selectedQuestions = [];
+    let userAnswers = new Array(20).fill(null);
+    let currentIndex = 0;
+    let isExamActive = false;
+
+    let draggedLeftIdx = null;
+    let pickedLeftIdx = null;
+
+    const QUESTION_TIME_LIMIT = 60;
+    let timeLeft = QUESTION_TIME_LIMIT;
+    let questionTimerInterval = null;
+
+    const shieldEl = document.getElementById("screenshot-shield");
+    const resumeShieldBtn = document.getElementById("resume-after-shield-btn");
+
+    function triggerScreenshotShield() {
+        if (!isExamActive) return;
+        document.body.classList.add("anti-screenshot-active");
+        shieldEl.classList.add("visible");
+    }
+
+    function hideScreenshotShield() {
+        document.body.classList.remove("anti-screenshot-active");
+        shieldEl.classList.remove("visible");
+        if (isExamActive && selectedQuestions[currentIndex]?.type === "match") {
+            requestAnimationFrame(() => drawMatchGlowLines());
+        }
+    }
+
+    resumeShieldBtn.addEventListener("click", hideScreenshotShield);
+
+    document.addEventListener("visibilitychange", () => {
+        if (isExamActive && document.hidden) {
+            triggerScreenshotShield();
+        }
+    });
+
+    window.addEventListener("blur", () => {
+        if (isExamActive) {
+            triggerScreenshotShield();
+        }
+    });
+
+    function saveExamProgress() {
+        if (!isExamActive || !currentStudent) return;
+        const state = {
+            student: currentStudent,
+            selectedQuestions: selectedQuestions,
+            userAnswers: userAnswers,
+            currentIndex: currentIndex
+        };
+        sessionStorage.setItem(EXAM_SESSION_KEY, JSON.stringify(state));
+    }
+
+    function clearExamProgress() {
+        sessionStorage.removeItem(EXAM_SESSION_KEY);
+    }
+
+    function restoreExamProgress(code) {
+        const raw = sessionStorage.getItem(EXAM_SESSION_KEY);
+        if (!raw) return false;
+
+        try {
+            const saved = JSON.parse(raw);
+            if (!saved || !saved.student || saved.student.code !== code) return false;
+            if (!Array.isArray(saved.selectedQuestions) || saved.selectedQuestions.length !== 20) return false;
+
+            currentStudent = saved.student;
+            selectedQuestions = saved.selectedQuestions;
+            userAnswers = Array.isArray(saved.userAnswers) && saved.userAnswers.length === 20
+                ? saved.userAnswers
+                : new Array(20).fill(null);
+            currentIndex = typeof saved.currentIndex === "number"
+                ? Math.min(Math.max(saved.currentIndex, 0), 19)
+                : 0;
+            isExamActive = true;
+
+            activateExamView();
+            renderQuestion(true);
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+
+    function activateExamView() {
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            if (isExamActive) {
+                history.go(1);
+                alert('امکان بازگشت به صفحه قبل در حین آزمون وجود ندارد.');
+            }
+        };
+
+        document.getElementById('student-badge').textContent = `${currentStudent.name} (نوبت ${currentStudent.attempt} از ${MAX_ATTEMPTS})`;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeunload', function (e) {
+        if (isExamActive) {
+            saveExamProgress();
+            e.preventDefault();
+            e.returnValue = 'در صورت رفرش صفحه، پس از ورود مجدد به همین سوال بازمی‌گردید.';
+            return e.returnValue;
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (!isExamActive) return;
+
+        const keyLower = (e.key || "").toLowerCase();
+        const isPrintScreen = e.key === "PrintScreen" || e.keyCode === 44;
+        const isWinSnip = (e.metaKey || e.ctrlKey) && e.shiftKey && (keyLower === "s" || keyLower === "i" || keyLower === "j");
+        const isMacShot = e.metaKey && e.shiftKey && (keyLower === "3" || keyLower === "4" || keyLower === "5");
+        const isReloadOrSave = e.key === "F5" || ((e.ctrlKey || e.metaKey) && (keyLower === "r" || keyLower === "s" || keyLower === "p" || keyLower === "u"));
+
+        if (isPrintScreen || isWinSnip || isMacShot) {
+            e.preventDefault();
+            triggerScreenshotShield();
+            return;
+        }
+
+        if (isReloadOrSave) {
+            saveExamProgress();
+            e.preventDefault();
+        }
+    });
+
+    window.addEventListener('keyup', function (e) {
+        if (isExamActive && (e.key === "PrintScreen" || e.keyCode === 44)) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText("").catch(() => {});
+            }
+            triggerScreenshotShield();
+        }
+    });
+
+    document.addEventListener('copy', function (e) {
+        if (isExamActive) e.preventDefault();
+    });
+
+    document.addEventListener('dragstart', function (e) {
+        if (isExamActive && !e.target.closest('.left-node')) {
+            e.preventDefault();
+        }
+    });
+
+    document.addEventListener('contextmenu', function (e) {
+        if (isExamActive) e.preventDefault();
+    });
+
+    window.addEventListener('resize', () => {
+        if (isExamActive && selectedQuestions[currentIndex]?.type === "match") {
+            drawMatchGlowLines();
+        }
+    });
+
+    function getRandomQuestions(bank, count) {
+        const shuffled = [...bank];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, count);
+    }
+
+    function showLoginError(msg) {
+        const el = document.getElementById('login-error');
+        el.textContent = msg;
+        el.style.display = 'block';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const code = normalizeDigits(document.getElementById('studentCode').value);
+        const errorEl = document.getElementById('login-error');
+        errorEl.style.display = 'none';
+
+        if (!authorizedStudents[code]) {
+            showLoginError("این کد دانش‌آموزی در لیست مجاز این آزمون ثبت نشده است. لطفاً کد صحیح را وارد کنید.");
+            return;
+        }
+
+        const pastAttempts = getStudentAttempts(code);
+        if (pastAttempts >= MAX_ATTEMPTS) {
+            showLoginError(`شما حداکثر ${MAX_ATTEMPTS} بار مجاز به شرکت در این آزمون بوده‌اید و هر دو فرصت شما استفاده شده است.`);
+            return;
+        }
+
+        if (restoreExamProgress(code)) {
+            return;
+        }
+
+        currentStudent = {
+            code: code,
+            name: authorizedStudents[code].name,
+            father: authorizedStudents[code].father,
+            attempt: pastAttempts + 1
+        };
+
+        selectedQuestions = getRandomQuestions(questionBank, 20);
+        userAnswers = new Array(20).fill(null);
+        currentIndex = 0;
+        isExamActive = true;
+
+        saveExamProgress();
+        activateExamView();
+        renderQuestion(true);
+    });
+
+    function startQuestionTimer() {
+        clearInterval(questionTimerInterval);
+        timeLeft = QUESTION_TIME_LIMIT;
+        updateTimerUI();
+
+        questionTimerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerUI();
+
+            if (timeLeft <= 0) {
+                clearInterval(questionTimerInterval);
+                handleQuestionTimeout();
+            }
+        }, 1000);
+    }
+
+    function updateTimerUI() {
+        const timerDisplay = document.getElementById('timer-display');
+        const timerBadge = document.getElementById('timer-badge');
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const secs = String(timeLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${mins}:${secs}`;
+
+        if (timeLeft <= 10) {
+            timerBadge.classList.add('warning');
+        } else {
+            timerBadge.classList.remove('warning');
+        }
+    }
+
+    function handleQuestionTimeout() {
+        if (currentIndex < 19) {
+            currentIndex++;
+            saveExamProgress();
+            renderQuestion(true);
+        } else {
+            submitExam();
+        }
+    }
+
+    function getTypeLabel(type) {
+        if (type === "match") return "وصل کردنی (درگ و دراپ)";
+        if (type === "tf") return "صحیح / غلط";
+        return "چهارگزینه‌ای";
+    }
+
+    function ensureMatchMap(q) {
+        if (typeof userAnswers[currentIndex] !== "object" || userAnswers[currentIndex] === null) {
+            userAnswers[currentIndex] = {};
+        }
+        return userAnswers[currentIndex];
+    }
+
+    function isMatchAnswerCorrect(q, mapObj) {
+        if (!mapObj || typeof mapObj !== "object") return false;
+        const keys = Object.keys(q.correctMap);
+        if (Object.keys(mapObj).length !== keys.length) return false;
+        return keys.every(k => Number(mapObj[k]) === Number(q.correctMap[k]));
+    }
+
+    function formatUserMatchSummary(q, mapObj) {
+        if (!mapObj || Object.keys(mapObj).length === 0) return "بدون اتصال";
+        return Object.keys(mapObj)
+            .sort((a, b) => Number(a) - Number(b))
+            .map(lIdx => `${q.leftItems[lIdx]}←${q.rightItems[mapObj[lIdx]]}`)
+            .join(" | ");
+    }
+
+    function connectMatchPair(leftIdx, rightIdx) {
+        const q = selectedQuestions[currentIndex];
+        const mapObj = ensureMatchMap(q);
+
+        Object.keys(mapObj).forEach(existingLeft => {
+            if (Number(mapObj[existingLeft]) === Number(rightIdx) && Number(existingLeft) !== Number(leftIdx)) {
+                delete mapObj[existingLeft];
+            }
+        });
+
+        if (Number(mapObj[leftIdx]) === Number(rightIdx)) {
+            delete mapObj[leftIdx];
+        } else {
+            mapObj[leftIdx] = Number(rightIdx);
+        }
+
+        pickedLeftIdx = null;
+        saveExamProgress();
+        renderMatchQuestion(q);
+    }
+
+    document.getElementById('clear-match-btn').addEventListener('click', () => {
+        userAnswers[currentIndex] = {};
+        pickedLeftIdx = null;
+        saveExamProgress();
+        renderMatchQuestion(selectedQuestions[currentIndex]);
+    });
+
+    function renderMatchQuestion(q) {
+        const mapObj = ensureMatchMap(q);
+        const leftCol = document.getElementById('match-left-col');
+        const rightCol = document.getElementById('match-right-col');
+
+        leftCol.innerHTML = `<div class="match-col-header">${q.leftTitle || "ستون اول"}</div>`;
+        rightCol.innerHTML = `<div class="match-col-header">${q.rightTitle || "ستون دوم"}</div>`;
+
+        q.leftItems.forEach((text, lIdx) => {
+            const isConnected = Object.prototype.hasOwnProperty.call(mapObj, lIdx);
+            const isPicked = pickedLeftIdx === lIdx;
+            const node = document.createElement('div');
+            node.className = `match-node left-node ${isConnected ? "connected" : ""} ${isPicked ? "picked" : ""}`;
+            node.dataset.leftIdx = lIdx;
+            node.draggable = true;
+            node.innerHTML = `
+                <span>${text}</span>
+                <span class="port-dot" data-port="left-${lIdx}"></span>
+            `;
+
+            node.addEventListener('dragstart', (e) => {
+                draggedLeftIdx = lIdx;
+                pickedLeftIdx = lIdx;
+                e.dataTransfer.setData('text/plain', String(lIdx));
+            });
+
+            node.addEventListener('click', () => {
+                pickedLeftIdx = (pickedLeftIdx === lIdx) ? null : lIdx;
+                renderMatchQuestion(q);
+            });
+
+            leftCol.appendChild(node);
+        });
+
+        q.rightItems.forEach((text, rIdx) => {
+            const isConnected = Object.values(mapObj).map(Number).includes(rIdx);
+            const node = document.createElement('div');
+            node.className = `match-node right-node ${isConnected ? "connected" : ""}`;
+            node.dataset.rightIdx = rIdx;
+            node.innerHTML = `
+                <span class="port-dot" data-port="right-${rIdx}"></span>
+                <span>${text}</span>
+            `;
+
+            node.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                node.classList.add('drag-over');
+            });
+
+            node.addEventListener('dragleave', () => {
+                node.classList.remove('drag-over');
+            });
+
+            node.addEventListener('drop', (e) => {
+                e.preventDefault();
+                node.classList.remove('drag-over');
+                const fromData = e.dataTransfer.getData('text/plain');
+                const sourceLeft = draggedLeftIdx !== null ? draggedLeftIdx : (fromData !== "" ? Number(fromData) : pickedLeftIdx);
+                if (sourceLeft !== null && !Number.isNaN(sourceLeft)) {
+                    connectMatchPair(sourceLeft, rIdx);
+                }
+                draggedLeftIdx = null;
+            });
+
+            node.addEventListener('click', () => {
+                if (pickedLeftIdx !== null) {
+                    connectMatchPair(pickedLeftIdx, rIdx);
+                } else {
+                    Object.keys(mapObj).forEach(k => {
+                        if (Number(mapObj[k]) === Number(rIdx)) {
+                            delete mapObj[k];
+                        }
+                    });
+                    saveExamProgress();
+                    renderMatchQuestion(q);
+                }
+            });
+
+            rightCol.appendChild(node);
+        });
+
+        const totalPairs = q.leftItems.length;
+        const currentPairs = Object.keys(mapObj).length;
+        document.getElementById('match-counter').textContent = `اتصال‌ها: ${currentPairs} از ${totalPairs}`;
+
+        requestAnimationFrame(() => drawMatchGlowLines());
+    }
+
+    function drawMatchGlowLines() {
+        const q = selectedQuestions[currentIndex];
+        if (!q || q.type !== "match") return;
+
+        const svg = document.getElementById('match-svg');
+        const svgLayer = document.getElementById('match-svg-layer');
+        const board = document.getElementById('match-board');
+        if (!svg || !svgLayer || !board) return;
+
+        const layerRect = svgLayer.getBoundingClientRect();
+        svg.setAttribute("viewBox", `0 0 ${Math.max(layerRect.width, 10)} ${Math.max(layerRect.height, 10)}`);
+        svg.innerHTML = "";
+
+        const mapObj = ensureMatchMap(q);
+        Object.keys(mapObj).forEach(lIdx => {
+            const rIdx = mapObj[lIdx];
+            const leftPort = board.querySelector(`[data-port="left-${lIdx}"]`);
+            const rightPort = board.querySelector(`[data-port="right-${rIdx}"]`);
+            if (!leftPort || !rightPort) return;
+
+            const lRect = leftPort.getBoundingClientRect();
+            const rRect = rightPort.getBoundingClientRect();
+
+            const x1 = lRect.left + lRect.width / 2 - layerRect.left;
+            const y1 = lRect.top + lRect.height / 2 - layerRect.top;
+            const x2 = rRect.left + rRect.width / 2 - layerRect.left;
+            const y2 = rRect.top + rRect.height / 2 - layerRect.top;
+
+            const midX = (x1 + x2) / 2;
+            const pathD = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", pathD);
+            path.setAttribute("class", "glow-line");
+            svg.appendChild(path);
+        });
+    }
+
+    function renderQuestion(resetTimer = false) {
+        const q = selectedQuestions[currentIndex];
+        const letters = ['الف', 'ب', 'ج', 'د'];
+        pickedLeftIdx = null;
+        draggedLeftIdx = null;
+
+        document.getElementById('question-counter').textContent = `سوال ${currentIndex + 1} از ۲۰`;
+        document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / 20) * 100}%`;
+        document.getElementById('lesson-tag').textContent = q.lesson;
+        document.getElementById('type-tag').textContent = getTypeLabel(q.type);
+        document.getElementById('question-text').textContent = `${currentIndex + 1}- ${q.q}`;
+
+        const matchStage = document.getElementById('match-stage');
+        const tfContainer = document.getElementById('tf-container');
+        const optionsContainer = document.getElementById('options-container');
+
+        matchStage.classList.add('hidden');
+        tfContainer.classList.add('hidden');
+        optionsContainer.classList.add('hidden');
+        optionsContainer.innerHTML = '';
+        tfContainer.innerHTML = '';
+
+        if (q.type === "match") {
+            matchStage.classList.remove('hidden');
+            renderMatchQuestion(q);
+        } else if (q.type === "tf") {
+            tfContainer.classList.remove('hidden');
+            const cardsData = [
+                { idx: 0, text: "صحیح است", symbol: "✔", cls: "true-card" },
+                { idx: 1, text: "غلط است", symbol: "✖", cls: "false-card" }
+            ];
+            cardsData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `tf-card ${item.cls} ${userAnswers[currentIndex] === item.idx ? "selected" : ""}`;
+                card.innerHTML = `
+                    <div class="tf-icon">${item.symbol}</div>
+                    <div class="tf-label">${item.text}</div>
+                `;
+                card.onclick = () => {
+                    userAnswers[currentIndex] = item.idx;
+                    saveExamProgress();
+                    renderQuestion(false);
+                };
+                tfContainer.appendChild(card);
+            });
+        } else {
+            optionsContainer.classList.remove('hidden');
+            q.options.forEach((optText, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option-item' + (userAnswers[currentIndex] === idx ? ' selected' : '');
+                div.innerHTML = `
+                    <span class="option-circle">${letters[idx]}</span>
+                    <span>${optText}</span>
+                `;
+                div.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    saveExamProgress();
+                    renderQuestion(false);
+                };
+                optionsContainer.appendChild(div);
+            });
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        if (currentIndex === 19) {
+            nextBtn.textContent = 'ثبت آزمون و مشاهده کارنامه ✔';
+            nextBtn.style.background = 'var(--success)';
+        } else {
+            nextBtn.textContent = 'ثبت پاسخ و سوال بعدی ⬅';
+            nextBtn.style.background = 'var(--primary)';
+        }
+
+        if (resetTimer) {
+            startQuestionTimer();
+        }
+    }
+
+    function hasUserAnsweredCurrent(q) {
+        const ans = userAnswers[currentIndex];
+        if (q.type === "match") {
+            return ans && typeof ans === "object" && Object.keys(ans).length === q.leftItems.length;
+        }
+        return ans !== null && ans !== undefined;
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+        const q = selectedQuestions[currentIndex];
+        if (currentIndex < 19) {
+            if (!hasUserAnsweredCurrent(q)) {
+                if (!confirm('پاسخ این سوال کامل نیست! اگر به سوال بعدی بروید نمره این سوال صفر می‌شود. ادامه می‌دهید؟')) {
+                    return;
+                }
+            }
+            clearInterval(questionTimerInterval);
+            currentIndex++;
+            saveExamProgress();
+            renderQuestion(true);
+        } else {
+            const msg = !hasUserAnsweredCurrent(q)
+                ? 'پاسخ سوال آخر کامل نیست (نمره آن صفر خواهد شد). آیا آزمون ثبت نهایی شود؟'
+                : 'آیا از ثبت نهایی آزمون و ارسال نتایج مطمئن هستید؟';
+
+            if (confirm(msg)) {
+                clearInterval(questionTimerInterval);
+                submitExam();
+            }
+        }
+    });
+
+    function submitExam() {
+        clearInterval(questionTimerInterval);
+        isExamActive = false;
+        hideScreenshotShield();
+        clearExamProgress();
+
+        const attemptsKey = getAttemptsKey(currentStudent.code);
+        const updatedAttempts = getStudentAttempts(currentStudent.code) + 1;
+        localStorage.setItem(attemptsKey, String(updatedAttempts));
+
+        let correctCount = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
+        const summaryDetails = [];
+
+        const reviewContainer = document.getElementById('review-container');
+        reviewContainer.innerHTML = '';
+
+        selectedQuestions.forEach((q, idx) => {
+            const uAns = userAnswers[idx];
+            const itemDiv = document.createElement('div');
+            const qKind = getTypeLabel(q.type);
+
+            if (q.type === "match") {
+                const mapObj = (uAns && typeof uAns === "object") ? uAns : {};
+                const pairCount = Object.keys(mapObj).length;
+                if (pairCount === 0) {
+                    unansweredCount++;
+                    itemDiv.className = 'review-item';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#64748b">وضعیت: بدون اتصال / پایان زمان (نمره: ۰) | ✔ پاسخ صحیح: ${q.answerSummary}</span>`;
+                    summaryDetails.push(`س${idx + 1}: بی‌پاسخ(0)`);
+                } else if (isMatchAnswerCorrect(q, mapObj)) {
+                    correctCount++;
+                    itemDiv.className = 'review-item correct';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#065f46">✔ اتصال شما: ${formatUserMatchSummary(q, mapObj)} (صحیح - نمره: ۱)</span>`;
+                    summaryDetails.push(`س${idx + 1}: صحیح(1)`);
+                } else {
+                    wrongCount++;
+                    itemDiv.className = 'review-item wrong';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#991b1b">✖ اتصال شما: ${formatUserMatchSummary(q, mapObj)} (نمره: ۰) | ✔ صحیح: ${q.answerSummary}</span>`;
+                    summaryDetails.push(`س${idx + 1}: غلط(0)`);
+                }
+            } else {
+                if (uAns === null || uAns === undefined) {
+                    unansweredCount++;
+                    itemDiv.className = 'review-item';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#64748b">وضعیت: بدون پاسخ / پایان زمان (نمره: ۰) | ✔ پاسخ صحیح: ${q.options[q.answer]}</span>`;
+                    summaryDetails.push(`س${idx + 1}: بی‌پاسخ(0)`);
+                } else if (uAns === q.answer) {
+                    correctCount++;
+                    itemDiv.className = 'review-item correct';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#065f46">✔ پاسخ شما: ${q.options[uAns]} (صحیح - نمره: ۱)</span>`;
+                    summaryDetails.push(`س${idx + 1}: صحیح(1)`);
+                } else {
+                    wrongCount++;
+                    itemDiv.className = 'review-item wrong';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#991b1b">✖ پاسخ شما: ${q.options[uAns]} (نمره: ۰) | ✔ صحیح: ${q.options[q.answer]}</span>`;
+                    summaryDetails.push(`س${idx + 1}: غلط(0)`);
+                }
+            }
+
+            reviewContainer.appendChild(itemDiv);
+        });
+
+        const finalScore = correctCount;
+        const percentage = Math.round((correctCount / 20) * 100);
+
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+
+        document.getElementById('res-name').textContent = currentStudent.name;
+        document.getElementById('res-code').textContent = currentStudent.code;
+        document.getElementById('res-father').textContent = currentStudent.father;
+        document.getElementById('res-attempt').textContent = `نوبت ${updatedAttempts} از ${MAX_ATTEMPTS}`;
+
+        document.getElementById('final-score').textContent = finalScore;
+        document.getElementById('stat-correct').textContent = correctCount;
+        document.getElementById('stat-wrong').textContent = wrongCount;
+        document.getElementById('stat-unanswered').textContent = unansweredCount;
+
+        sendResultsToSheet({
+            timestamp: new Date().toLocaleString('fa-IR'),
+            studentCode: currentStudent.code,
+            attemptNumber: updatedAttempts,
+            fullName: currentStudent.name,
+            fatherName: currentStudent.father,
+            score: finalScore,
+            percentage: percentage + "%",
+            correctCount: correctCount,
+            wrongCount: wrongCount,
+            unansweredCount: unansweredCount,
+            questionsSummary: summaryDetails.join(" | ")
+        });
+    }
+
+    function sendResultsToSheet(payload) {
+        const statusEl = document.getElementById('sync-status');
+
+        if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+            statusEl.className = 'sync-status sync-error';
+            statusEl.textContent = '⚠ لینک گوگل اسکریپت تنظیم نشده است (نتایج فقط در صفحه نمایش داده شدند).';
+            return;
+        }
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            statusEl.className = 'sync-status sync-success';
+            statusEl.textContent = '✅ نتایج آزمون با موفقیت به گوگل شیت ارسال و ثبت شد.';
+        })
+        .catch(() => {
+            statusEl.className = 'sync-status sync-error';
+            statusEl.textContent = '❌ خطا در ارسال به گوگل شیت! لطفاً از کارنامه خود عکس بگیرید.';
+        });
+    }
+</script>
+
+</body>
+</html>
